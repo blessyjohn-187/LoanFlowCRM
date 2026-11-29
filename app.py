@@ -589,6 +589,12 @@ def not_found(_error):
     return render_template("error.html", code=404, message="The page or record was not found."), 404
 
 
+#if __name__ == "__main__":
+ #   init_db()
+  #  app.run(debug=True)
+
+# Initialize database when the application starts
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
