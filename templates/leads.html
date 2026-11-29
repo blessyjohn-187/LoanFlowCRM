@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Lead Management{% endblock %}
+{% block content %}
+<h2>Lead Management</h2>
+<div class="row g-3">
+<div class="col-lg-5"><div class="card shadow-sm"><div class="card-body">
+<h5>Add New Lead</h5>
+<form method="POST">
+<label class="form-label">Customer name *</label><input class="form-control mb-2" name="customer_name" required>
+<label class="form-label">Phone</label><input class="form-control mb-2" name="phone">
+<label class="form-label">Email</label><input class="form-control mb-2" type="email" name="email">
+<label class="form-label">Loan type</label><input class="form-control mb-2" name="loan_type">
+<label class="form-label">Loan amount</label><input class="form-control mb-2" type="number" min="0" step="0.01" name="loan_amount">
+<label class="form-label">Assign staff</label><select class="form-select mb-3" name="assigned_to"><option value="">Unassigned</option>{% for person in staff %}<option value="{{ person.id }}">{{ person.name }}</option>{% endfor %}</select>
+<button class="btn btn-primary">Add Lead</button>
+</form></div></div>
+<div class="card shadow-sm mt-3"><div class="card-body"><h5>Bulk Import CSV</h5>
+<p class="small text-muted">Required heading: customer_name. Optional: phone, email, loan_type, loan_amount.</p>
+<form method="POST" action="{{ url_for('bulk_upload') }}" enctype="multipart/form-data"><input class="form-control mb-2" type="file" name="csv_file" accept=".csv" required><button class="btn btn-outline-primary">Import CSV</button></form>
+</div></div></div>
+<div class="col-lg-7"><form class="d-flex mb-2"><input class="form-control me-2" name="search" value="{{ search }}" placeholder="Search name, phone or email"><button class="btn btn-outline-secondary">Search</button></form>
+<div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>Customer</th><th>Phone</th><th>Loan</th><th>Assigned</th><th>Status</th></tr></thead><tbody>
+{% for lead in leads %}<tr><td>{{ lead.customer_name }}</td><td>{{ lead.phone or '-' }}</td><td>{{ lead.loan_type or '-' }}</td><td>{{ lead.staff_name or 'Unassigned' }}</td><td>{{ lead.status }}</td></tr>{% else %}<tr><td colspan="5">No matching leads.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

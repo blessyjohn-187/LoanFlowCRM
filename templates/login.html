@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login | LoanFlow CRM{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-1">LoanFlow CRM</h3>
+        <p class="text-muted">Sign in to continue</p>
+        <form method="POST">
+          <label class="form-label">Email</label>
+          <input class="form-control mb-3" type="email" name="email" required>
+          <label class="form-label">Password</label>
+          <input class="form-control mb-3" type="password" name="password" required>
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+        <hr>
+        <small class="text-muted">Demo Admin: admin@loancrm.com / Admin@123<br>Demo Staff: staff@loancrm.com / Staff@123</small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

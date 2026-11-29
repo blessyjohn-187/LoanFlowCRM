@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | LoanFlow CRM{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+  <div><h2 class="mb-0">Admin Dashboard</h2><div class="text-muted">Welcome, {{ session.get('name') }}</div></div>
+  {% if mobile %}<span class="badge text-bg-success">Mobile Admin View</span>{% endif %}
+</div>
+<div class="row g-3">
+  {% for label,value in [('Total Leads',stats.total_leads),('Active Employees',stats.total_staff),('Calls Today',stats.total_calls),('Loan Applications',stats.applications),('Pending Documents',stats.pending_docs),('Follow-ups Today',stats.followups)] %}
+  <div class="col-6 col-lg-4"><div class="card metric-card shadow-sm"><div class="card-body"><div class="text-muted">{{ label }}</div><div class="display-6 fw-semibold">{{ value }}</div></div></div></div>
+  {% endfor %}
+</div>
+<h4 class="mt-4">Management</h4>
+<div class="row g-2">
+  {% for endpoint,label in [('leads','Lead Management'),('employees','Employee Management'),('calls','Call Tracking'),('followups','Customer Follow-ups'),('documents','Document Management'),('schemes','Bank & Loan Schemes'),('applications','Loan Applications'),('reports','Reports & Analytics')] %}
+  <div class="col-6 col-md-3"><a class="btn btn-outline-primary w-100 h-100 py-3" href="{{ url_for(endpoint) }}">{{ label }}</a></div>
+  {% endfor %}
+</div>
+<h4 class="mt-4">Recent Leads</h4>
+<div class="table-responsive"><table class="table table-striped bg-white">
+<thead><tr><th>Customer</th><th>Phone</th><th>Loan</th><th>Assigned Staff</th><th>Status</th></tr></thead>
+<tbody>{% for lead in recent %}<tr><td>{{ lead.customer_name }}</td><td>{{ lead.phone or '-' }}</td><td>{{ lead.loan_type or '-' }}</td><td>{{ lead.staff_name or 'Unassigned' }}</td><td>{{ lead.status }}</td></tr>{% else %}<tr><td colspan="5">No leads yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

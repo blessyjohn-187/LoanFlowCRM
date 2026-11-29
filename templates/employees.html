@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Employee Management{% endblock %}
+{% block content %}
+<h2>Employee Management</h2>
+<div class="row g-3"><div class="col-lg-4"><div class="card"><div class="card-body"><h5>Create Staff Account</h5>
+<form method="POST"><label class="form-label">Name</label><input class="form-control mb-2" name="name" required>
+<label class="form-label">Email</label><input class="form-control mb-2" type="email" name="email" required>
+<label class="form-label">Temporary password (min 6 chars)</label><input class="form-control mb-2" type="password" name="password" minlength="6" required>
+<label class="form-label">Daily call target</label><input class="form-control mb-3" type="number" name="daily_target" value="100" min="1" required>
+<button class="btn btn-primary">Create Employee</button></form></div></div></div>
+<div class="col-lg-8"><div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>Name</th><th>Email</th><th>Target</th><th>Access</th><th></th></tr></thead><tbody>
+{% for person in employees %}<tr><td>{{ person.name }}</td><td>{{ person.email }}</td><td>{{ person.daily_target }}</td><td>{{ 'Active' if person.active else 'Disabled' }}</td><td><form method="POST" action="{{ url_for('toggle_employee',user_id=person.id) }}"><button class="btn btn-sm btn-outline-secondary">{{ 'Disable' if person.active else 'Enable' }}</button></form></td></tr>{% else %}<tr><td colspan="5">No employees.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}

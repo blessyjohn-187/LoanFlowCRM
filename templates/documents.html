@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Document Management{% endblock %}
+{% block content %}<h2>Document Management</h2>
+<div class="card mb-3"><div class="card-body"><h5>Upload Customer Document</h5>
+<form method="POST" enctype="multipart/form-data" class="row g-2">
+<div class="col-md-4"><select class="form-select" name="lead_id" required><option value="">Choose customer</option>{% for l in leads %}<option value="{{ l.id }}">{{ l.customer_name }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="document_type" required><option value="">Document type</option><option>Aadhaar / ID Proof</option><option>PAN</option><option>Address Proof</option><option>Income Proof</option><option>Bank Statement</option><option>Other</option></select></div>
+<div class="col-md-3"><input class="form-control" type="file" name="document" required></div><div class="col-md-2"><button class="btn btn-primary w-100">Upload</button></div>
+</form><small class="text-muted">Allowed: PDF, PNG, JPG, DOC, DOCX. Maximum 10 MB.</small></div></div>
+<div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>Customer</th><th>Type</th><th>File</th><th>Uploaded</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for d in documents %}<tr><td>{{ d.customer_name }}</td><td>{{ d.document_type }}</td><td><a href="{{ url_for('uploaded_file',filename=d.filename) }}">{{ d.original_filename }}</a></td><td>{{ d.uploaded_at }}</td><td>{{ d.status }}</td><td>
+{% if d.status == 'Pending' %}<form class="d-inline" method="POST" action="{{ url_for('verify_document',doc_id=d.id,action='Verified') }}"><button class="btn btn-success btn-sm">Verify</button></form>
+<form class="d-inline" method="POST" action="{{ url_for('verify_document',doc_id=d.id,action='Rejected') }}"><button class="btn btn-danger btn-sm">Reject</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No documents uploaded.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

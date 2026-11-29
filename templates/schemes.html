@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Loan Schemes{% endblock %}
+{% block content %}<h2>Bank & Loan Schemes</h2>
+<div class="card mb-3"><div class="card-body"><h5>Add Scheme</h5><form method="POST" class="row g-2">
+<div class="col-md-3"><input class="form-control" name="bank_name" placeholder="Bank name" required></div>
+<div class="col-md-3"><input class="form-control" name="scheme_name" placeholder="Scheme name" required></div>
+<div class="col-md-2"><input class="form-control" type="number" step="0.01" min="0" name="interest_rate" placeholder="Interest %"></div>
+<div class="col-md-2"><input class="form-control" type="number" step="0.01" min="0" name="max_amount" placeholder="Max amount"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+<div class="col-12"><input class="form-control" name="description" placeholder="Description / eligibility notes"></div>
+</form></div></div>
+<div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>Bank</th><th>Scheme</th><th>Interest</th><th>Maximum Amount</th><th>Description</th></tr></thead><tbody>
+{% for s in schemes %}<tr><td>{{ s.bank_name }}</td><td>{{ s.scheme_name }}</td><td>{{ s.interest_rate }}%</td><td>{{ "%.2f"|format(s.max_amount or 0) }}</td><td>{{ s.description or '-' }}</td></tr>{% else %}<tr><td colspan="5">No schemes added.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

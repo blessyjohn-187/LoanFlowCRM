@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Staff Dashboard | LoanFlow CRM{% endblock %}
+{% block content %}
+<h2>Welcome, {{ session.get('name') }}</h2>
+<p class="text-muted">Your assigned customer leads and daily call activity.</p>
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <div class="d-flex justify-content-between"><h5>Daily Call Target</h5><strong>{{ calls }} / {{ target }}</strong></div>
+  <div class="progress"><div class="progress-bar bg-success" style="width: {{ ([calls * 100 / target, 100]|min) if target else 0 }}%"></div></div>
+  <small class="text-muted">Call count is calculated from saved call records for today.</small>
+</div></div>
+<h4>My Assigned Leads</h4>
+<div class="table-responsive"><table class="table table-bordered bg-white align-middle">
+<thead><tr><th>Customer</th><th>Phone</th><th>Loan Type</th><th>Current Status</th><th style="min-width:270px">Record Call</th></tr></thead>
+<tbody>
+{% for lead in leads %}
+<tr><td>{{ lead.customer_name }}</td><td>{{ lead.phone or '-' }}</td><td>{{ lead.loan_type or '-' }}</td><td>{{ lead.status }}</td>
+<td><form method="POST" action="{{ url_for('record_call',lead_id=lead.id) }}">
+<select class="form-select form-select-sm mb-2" name="call_status" required><option value="">Choose call result</option><option>Interested</option><option>Not Interested</option><option>No Answer</option><option>Busy</option></select>
+<textarea class="form-control form-control-sm mb-2" name="remarks" placeholder="Call remarks"></textarea>
+<label class="small">Follow-up date</label><input class="form-control form-control-sm mb-2" type="date" name="follow_up_date">
+<button class="btn btn-success btn-sm">Save Call</button>
+</form></td></tr>
+{% else %}<tr><td colspan="5" class="text-center">No leads assigned to you yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

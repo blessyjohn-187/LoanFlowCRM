@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Customer Follow-ups{% endblock %}
+{% block content %}<h2>Customer Follow-ups</h2><div class="table-responsive"><table class="table table-striped bg-white"><thead><tr><th>Follow-up date</th><th>Customer</th><th>Phone</th><th>Staff</th><th>Last result</th><th>Remarks</th></tr></thead><tbody>
+{% for f in followups %}<tr><td>{{ f.follow_up_date }}</td><td>{{ f.customer_name }}</td><td>{{ f.phone or '-' }}</td><td>{{ f.staff_name }}</td><td>{{ f.call_status }}</td><td>{{ f.remarks or '-' }}</td></tr>{% else %}<tr><td colspan="6">No follow-ups scheduled.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}
